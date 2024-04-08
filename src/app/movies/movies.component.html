@@ -1,0 +1,15 @@
+<div class="container">
+    <form class="search-form" [formGroup]="searchMoviesForm" (ngSubmit)="searchMovies()" class="form-container">
+        <mat-form-field>
+          <mat-label>Title</mat-label>
+          <input matInput placeholder="Ex. Star Wars" value="" formControlName="title">
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="submit-button">SEARCH</button>
+      </form>
+
+    @for (movie of movies; track movie) {
+        <movie-list-item [movie]="movie"></movie-list-item>
+    }
+
+</div>
