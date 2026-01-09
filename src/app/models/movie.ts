@@ -1,7 +1,7 @@
 export interface Movie {
-    Title: string;
-    Year: string;
-    imbdID: string;
-    Type: string;
-    Poster: string;
+  Title: string;
+  Year: string;
+  imdbID: string;
+  Type: string;
+  Poster: string;
 }

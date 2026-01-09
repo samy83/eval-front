@@ -1,6 +1,6 @@
-import { Movie } from "./movie";
+import { Movie } from './movie';
 
 export interface MoviesResponse {
-    Search: Movie[];
-    totalResults: string;
+  Search: Movie[];
+  totalResults: string;
 }

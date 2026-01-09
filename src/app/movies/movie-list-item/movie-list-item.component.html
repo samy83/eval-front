@@ -1,9 +1,11 @@
-<div *ngIf="movie" class="movie-item-container">
+@if (movie) {
+  <div class="movie-item-container">
     <div class="movie-img-container">
-        <img [src]="movie.Poster" class="movie-img"/>
+      <img [src]="movie.Poster" class="movie-img" />
     </div>
     <div class="movie-infos-container">
-        <p id="movieTitle">{{movie.Title}}</p>
-        <p id="movieYear">{{movie.Year}}</p>
+      <p id="movieTitle">{{ movie.Title }}</p>
+      <p id="movieYear">{{ movie.Year }}</p>
     </div>
-</div>
+  </div>
+}

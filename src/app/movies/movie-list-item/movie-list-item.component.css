@@ -1,23 +1,23 @@
 .movie-item-container {
-    display: flex;
-    flex-direction: row;
+  display: flex;
+  flex-direction: row;
 
-    margin: 1em;
+  margin: 1em;
 
-    -webkit-box-shadow: 2px 2px 5px 1px rgba(0,0,0,0.52); 
-    box-shadow: 2px 2px 5px 1px rgba(0,0,0,0.52);
+  -webkit-box-shadow: 2px 2px 5px 1px rgba(0, 0, 0, 0.52);
+  box-shadow: 2px 2px 5px 1px rgba(0, 0, 0, 0.52);
 }
 
 .movie-img-container {
-    width: 7em;
+  width: 7em;
 }
 
 .movie-img {
-    height: 100px;
+  height: 100px;
 }
 
 .movie-infos-container {
-    display: flex;
-    flex-direction: column;
-    padding: 1em;
+  display: flex;
+  flex-direction: column;
+  padding: 1em;
 }
