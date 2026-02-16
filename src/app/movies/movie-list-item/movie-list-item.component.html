@@ -1,5 +1,5 @@
 @if (movie) {
-  <div class="movie-item-container">
+  <div class="movie-item-container" (click)="onMovieClick()">
     <div class="movie-img-container">
       <img [src]="movie.Poster" class="movie-img" />
     </div>

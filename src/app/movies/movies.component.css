@@ -12,3 +12,19 @@
 .submit-button {
   align-self: flex-end;
 }
+
+.results-info {
+  margin-bottom: 1em;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.results-info p {
+  margin: 0;
+}
+
+.paginator {
+  margin-top: 2em;
+  display: flex;
+  justify-content: center;
+}

@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Movie } from '../../models/movie';
 import { MatGridListModule } from '@angular/material/grid-list';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'movie-list-item',
@@ -12,5 +13,9 @@ export class MovieListItemComponent {
   @Input()
   movie!: Movie;
 
-  constructor() {}
+  constructor(private router: Router) {}
+
+  onMovieClick() {
+    this.router.navigate(['/movie', this.movie.imdbID]);
+  }
 }
