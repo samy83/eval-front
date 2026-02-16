@@ -1,30 +1,43 @@
 <div class="container">
-  <form
-    class="search-form"
-    [formGroup]="searchMoviesForm"
-    (ngSubmit)="searchMovies()"
-    class="form-container"
-  >
-    <mat-form-field>
-      <mat-label>Title</mat-label>
-      <input
-        matInput
-        placeholder="Ex. Star Wars"
-        value=""
-        formControlName="title"
-      />
-    </mat-form-field>
+  <div class="header">
+    <h1>
+      <mat-icon class="header-icon">movie</mat-icon>
+      Movie Search
+    </h1>
+    <p class="subtitle">Search for your favorite movies and discover detailed information</p>
+  </div>
 
-    <button
-      mat-raised-button
-      color="primary"
-      type="submit"
-      class="submit-button"
-      aria-label="Search movies by title"
-    >
-      Search
-    </button>
-  </form>
+  <mat-card class="search-card">
+    <mat-card-content>
+      <form
+        class="search-form"
+        [formGroup]="searchMoviesForm"
+        (ngSubmit)="searchMovies()"
+      >
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Movie Title</mat-label>
+          <input
+            matInput
+            placeholder="Ex. Star Wars, Titanic, Matrix..."
+            formControlName="title"
+          />
+          <mat-icon matPrefix>search</mat-icon>
+          <mat-hint>Enter at least one character to search</mat-hint>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="submit-button"
+          [disabled]="loading()"
+        >
+          <mat-icon>search</mat-icon>
+          Search
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
 
   @if (loading()) {
     <div class="loading-container">
@@ -33,28 +46,75 @@
     </div>
   }
 
-  @if (!loading()) {
+  @if (!loading() && !hasSearched()) {
+    <mat-card class="welcome-card">
+      <mat-card-content>
+        <div class="welcome-content">
+          <mat-icon class="welcome-icon">info</mat-icon>
+          <h2>How to use</h2>
+          <p>Enter a movie title in the search box above and click "Search" to find movies.</p>
+          
+          <div class="suggestions">
+            <h3>Popular searches to try:</h3>
+            <div class="suggestion-chips">
+              <button mat-stroked-button (click)="searchSuggestion('Batman')">
+                <mat-icon>movie_filter</mat-icon> Batman
+              </button>
+              <button mat-stroked-button (click)="searchSuggestion('Star Wars')">
+                <mat-icon>movie_filter</mat-icon> Star Wars
+              </button>
+              <button mat-stroked-button (click)="searchSuggestion('Matrix')">
+                <mat-icon>movie_filter</mat-icon> Matrix
+              </button>
+              <button mat-stroked-button (click)="searchSuggestion('Titanic')">
+                <mat-icon>movie_filter</mat-icon> Titanic
+              </button>
+              <button mat-stroked-button (click)="searchSuggestion('Inception')">
+                <mat-icon>movie_filter</mat-icon> Inception
+              </button>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  @if (!loading() && hasSearched()) {
     @if (movies().length > 0) {
-      <div class="results-info">
-        <p>Found {{ totalResults() }} results</p>
+      <div class="results-header">
+        <mat-icon>video_library</mat-icon>
+        <span>Found {{ totalResults() }} results for "{{ currentSearchTerm() }}"</span>
       </div>
-    }
+      
+      <div class="results-grid">
+        @for (movie of movies(); track movie) {
+          <movie-list-item [movie]="movie"></movie-list-item>
+        }
+      </div>
 
-    @for (movie of movies(); track movie) {
-      <movie-list-item [movie]="movie"></movie-list-item>
-    }
-
-    @if (totalResults() > pageSize) {
-      <mat-paginator
-        [length]="totalResults()"
-        [pageSize]="pageSize"
-        [pageIndex]="currentPage() - 1"
-        [hidePageSize]="true"
-        (page)="onPageChange($event)"
-        aria-label="Select page"
-        class="paginator"
-      >
-      </mat-paginator>
+      @if (totalResults() > pageSize) {
+        <mat-paginator
+          [length]="totalResults()"
+          [pageSize]="pageSize"
+          [pageIndex]="currentPage() - 1"
+          [hidePageSize]="true"
+          (page)="onPageChange($event)"
+          aria-label="Select page"
+          class="paginator"
+        >
+        </mat-paginator>
+      }
+    } @else {
+      <mat-card class="no-results-card">
+        <mat-card-content>
+          <div class="no-results-content">
+            <mat-icon class="no-results-icon">search_off</mat-icon>
+            <h2>No results found</h2>
+            <p>We couldn't find any movies matching "{{ currentSearchTerm() }}"</p>
+            <p class="hint">Try different keywords or check your spelling</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
     }
   }
 </div>

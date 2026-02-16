@@ -5,6 +5,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
 
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MovieListItemComponent } from './movie-list-item/movie-list-item.component';
@@ -16,6 +18,8 @@ import { MovieListItemComponent } from './movie-list-item/movie-list-item.compon
     MatInputModule,
     MatPaginatorModule,
     MatProgressSpinnerModule,
+    MatIconModule,
+    MatCardModule,
     ReactiveFormsModule,
     MovieListItemComponent,
   ],
@@ -29,6 +33,7 @@ export class MoviesComponent {
   currentPage = signal(1);
   currentSearchTerm = signal('');
   loading = signal(false);
+  hasSearched = signal(false);
 
   searchMoviesForm = this.formBuilder.group({
     title: '',
@@ -44,8 +49,14 @@ export class MoviesComponent {
     if (searchStr) {
       this.currentSearchTerm.set(searchStr);
       this.currentPage.set(1);
+      this.hasSearched.set(true);
       await this.loadMovies();
     }
+  }
+
+  searchSuggestion(suggestion: string) {
+    this.searchMoviesForm.patchValue({ title: suggestion });
+    this.searchMovies();
   }
 
   async loadMovies() {

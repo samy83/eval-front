@@ -1,16 +1,88 @@
 .container {
-  padding: 2em 5em 5em 5em;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2em;
 }
 
-.form-container {
+.header {
+  text-align: center;
+  margin-bottom: 2em;
+  padding: 2em 0;
+}
+
+.header h1 {
   display: flex;
-  flex-direction: column;
-  width: 20em;
-  margin-bottom: 5em;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font-size: 3rem;
+  font-weight: 600;
+  color: #3f51b5;
+  margin: 0 0 0.5em 0;
+}
+
+.header-icon {
+  font-size: 3rem;
+  width: 3rem;
+  height: 3rem;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  margin: 0;
+}
+
+.search-card {
+  margin-bottom: 2em;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.search-card mat-card-content {
+  padding: 2em !important;
+}
+
+.search-form {
+  display: flex;
+  gap: 1em;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 300px;
+  font-size: 1.1rem;
+}
+
+.search-field ::ng-deep .mat-mdc-form-field-focus-overlay {
+  background-color: white;
+}
+
+.search-field ::ng-deep .mat-mdc-text-field-wrapper {
+  background-color: white;
+  border-radius: 4px;
 }
 
 .submit-button {
-  align-self: flex-end;
+  margin-top: 8px;
+  height: 56px;
+  padding: 0 2em;
+  font-size: 1rem;
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  background-color: #ff6b6b;
+  color: white;
+}
+
+.submit-button:hover:not([disabled]) {
+  background-color: #ff5252;
+}
+
+.submit-button mat-icon {
+  font-size: 1.2rem;
 }
 
 .loading-container {
@@ -28,18 +100,156 @@
   margin: 0;
 }
 
-.results-info {
-  margin-bottom: 1em;
-  color: #666;
-  font-size: 0.9rem;
+.welcome-card,
+.no-results-card {
+  margin: 2em 0;
 }
 
-.results-info p {
-  margin: 0;
+.welcome-content,
+.no-results-content {
+  text-align: center;
+  padding: 2em;
+}
+
+.welcome-icon,
+.no-results-icon {
+  font-size: 4rem;
+  width: 4rem;
+  height: 4rem;
+  color: #3f51b5;
+  margin-bottom: 1em;
+}
+
+.no-results-icon {
+  color: #999;
+}
+
+.welcome-content h2,
+.no-results-content h2 {
+  color: #333;
+  margin: 0 0 1em 0;
+  font-size: 1.8rem;
+}
+
+.welcome-content p,
+.no-results-content p {
+  color: #666;
+  font-size: 1.1rem;
+  margin: 0.5em 0;
+}
+
+.hint {
+  font-size: 0.95rem !important;
+  font-style: italic;
+  color: #999 !important;
+}
+
+.suggestions {
+  margin-top: 2em;
+  padding-top: 2em;
+  border-top: 1px solid #e0e0e0;
+}
+
+.suggestions h3 {
+  color: #555;
+  font-size: 1.2rem;
+  margin-bottom: 1em;
+}
+
+.suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  justify-content: center;
+}
+
+.suggestion-chips button {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1rem;
+  padding: 0.5em 1.5em;
+  transition: all 0.3s ease;
+}
+
+.suggestion-chips button:hover {
+  background-color: #3f51b5;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.suggestion-chips button mat-icon {
+  font-size: 1.2rem;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 1.5em;
+  padding: 1em;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  color: #3f51b5;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.results-header mat-icon {
+  color: #3f51b5;
+}
+
+.results-grid {
+  display: grid;
+  gap: 1em;
 }
 
 .paginator {
   margin-top: 2em;
   display: flex;
   justify-content: center;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1em;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .header-icon {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-field {
+    min-width: 100%;
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+
+  .suggestion-chips {
+    flex-direction: column;
+  }
+
+  .suggestion-chips button {
+    width: 100%;
+  }
 }
