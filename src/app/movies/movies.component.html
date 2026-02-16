@@ -26,26 +26,35 @@
     </button>
   </form>
 
-  @if (movies().length > 0) {
-    <div class="results-info">
-      <p>Found {{ totalResults() }} results</p>
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner color="primary"></mat-spinner>
+      <p>Searching for movies...</p>
     </div>
   }
 
-  @for (movie of movies(); track movie) {
-    <movie-list-item [movie]="movie"></movie-list-item>
-  }
+  @if (!loading()) {
+    @if (movies().length > 0) {
+      <div class="results-info">
+        <p>Found {{ totalResults() }} results</p>
+      </div>
+    }
 
-  @if (totalResults() > pageSize) {
-    <mat-paginator
-      [length]="totalResults()"
-      [pageSize]="pageSize"
-      [pageIndex]="currentPage() - 1"
-      [hidePageSize]="true"
-      (page)="onPageChange($event)"
-      aria-label="Select page"
-      class="paginator"
-    >
-    </mat-paginator>
+    @for (movie of movies(); track movie) {
+      <movie-list-item [movie]="movie"></movie-list-item>
+    }
+
+    @if (totalResults() > pageSize) {
+      <mat-paginator
+        [length]="totalResults()"
+        [pageSize]="pageSize"
+        [pageIndex]="currentPage() - 1"
+        [hidePageSize]="true"
+        (page)="onPageChange($event)"
+        aria-label="Select page"
+        class="paginator"
+      >
+      </mat-paginator>
+    }
   }
 </div>

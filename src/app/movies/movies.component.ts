@@ -4,6 +4,7 @@ import { Movie } from '../models/movie';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MovieListItemComponent } from './movie-list-item/movie-list-item.component';
@@ -14,6 +15,7 @@ import { MovieListItemComponent } from './movie-list-item/movie-list-item.compon
     MatButtonModule,
     MatInputModule,
     MatPaginatorModule,
+    MatProgressSpinnerModule,
     ReactiveFormsModule,
     MovieListItemComponent,
   ],
@@ -26,6 +28,7 @@ export class MoviesComponent {
   pageSize = 10;
   currentPage = signal(1);
   currentSearchTerm = signal('');
+  loading = signal(false);
 
   searchMoviesForm = this.formBuilder.group({
     title: '',
@@ -46,13 +49,18 @@ export class MoviesComponent {
   }
 
   async loadMovies() {
-    const response = await this.moviesService.searchMovies(this.currentSearchTerm(), this.currentPage());
-    if (response && response.Search) {
-      this.movies.set(response.Search);
-      this.totalResults.set(parseInt(response.totalResults, 10));
-    } else {
-      this.movies.set([]);
-      this.totalResults.set(0);
+    this.loading.set(true);
+    try {
+      const response = await this.moviesService.searchMovies(this.currentSearchTerm(), this.currentPage());
+      if (response && response.Search) {
+        this.movies.set(response.Search);
+        this.totalResults.set(parseInt(response.totalResults, 10));
+      } else {
+        this.movies.set([]);
+        this.totalResults.set(0);
+      }
+    } finally {
+      this.loading.set(false);
     }
   }
 

@@ -1,9 +1,16 @@
 .loading-container {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 80vh;
-  font-size: 1.5rem;
+  gap: 1.5em;
+}
+
+.loading-container p {
+  font-size: 1.2rem;
+  color: #666;
+  margin: 0;
 }
 
 .movie-detail-container {
