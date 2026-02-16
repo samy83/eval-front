@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { MoviesService } from '../services/movies.service';
 import { Movie } from '../models/movie';
 import { MatButtonModule } from '@angular/material/button';
@@ -21,11 +21,11 @@ import { MovieListItemComponent } from './movie-list-item/movie-list-item.compon
   styleUrl: './movies.component.css',
 })
 export class MoviesComponent {
-  movies: Movie[] = [];
-  totalResults = 0;
+  movies = signal<Movie[]>([]);
+  totalResults = signal(0);
   pageSize = 10;
-  currentPage = 1;
-  currentSearchTerm = '';
+  currentPage = signal(1);
+  currentSearchTerm = signal('');
 
   searchMoviesForm = this.formBuilder.group({
     title: '',
@@ -39,25 +39,25 @@ export class MoviesComponent {
   async searchMovies() {
     const searchStr = this.searchMoviesForm.value.title;
     if (searchStr) {
-      this.currentSearchTerm = searchStr;
-      this.currentPage = 1;
+      this.currentSearchTerm.set(searchStr);
+      this.currentPage.set(1);
       await this.loadMovies();
     }
   }
 
   async loadMovies() {
-    const response = await this.moviesService.searchMovies(this.currentSearchTerm, this.currentPage);
+    const response = await this.moviesService.searchMovies(this.currentSearchTerm(), this.currentPage());
     if (response && response.Search) {
-      this.movies = response.Search;
-      this.totalResults = parseInt(response.totalResults, 10);
+      this.movies.set(response.Search);
+      this.totalResults.set(parseInt(response.totalResults, 10));
     } else {
-      this.movies = [];
-      this.totalResults = 0;
+      this.movies.set([]);
+      this.totalResults.set(0);
     }
   }
 
   async onPageChange(event: PageEvent) {
-    this.currentPage = event.pageIndex + 1;
+    this.currentPage.set(event.pageIndex + 1);
     await this.loadMovies();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

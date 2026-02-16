@@ -1,10 +1,10 @@
-@if (loading) {
+@if (loading()) {
   <div class="loading-container">
     <p>Loading...</p>
   </div>
 }
 
-@if (movie && !loading) {
+@if (movie() && !loading()) {
   <div class="movie-detail-container">
     <button mat-raised-button color="primary" class="back-button" (click)="goBack()">
       <mat-icon>arrow_back</mat-icon>
@@ -14,8 +14,8 @@
     <mat-card class="movie-card">
       <div class="movie-content">
         <div class="poster-section">
-          @if (movie.Poster !== 'N/A') {
-            <img [src]="movie.Poster" [alt]="movie.Title" class="movie-poster" />
+          @if (movie()!.Poster !== 'N/A') {
+            <img [src]="movie()!.Poster" [alt]="movie()!.Title" class="movie-poster" />
           } @else {
             <div class="no-poster">No Poster Available</div>
           }
@@ -23,15 +23,15 @@
 
         <div class="info-section">
           <mat-card-header>
-            <mat-card-title class="movie-title">{{ movie.Title }}</mat-card-title>
-            <mat-card-subtitle>{{ movie.Year }} • {{ movie.Runtime }}</mat-card-subtitle>
+            <mat-card-title class="movie-title">{{ movie()!.Title }}</mat-card-title>
+            <mat-card-subtitle>{{ movie()!.Year }} • {{ movie()!.Runtime }}</mat-card-subtitle>
           </mat-card-header>
 
           <mat-card-content>
             <div class="info-group">
               <h3>Genres</h3>
               <mat-chip-set>
-                @for (genre of getGenres(); track genre) {
+                @for (genre of genres(); track genre) {
                   <mat-chip>{{ genre }}</mat-chip>
                 }
               </mat-chip-set>
@@ -39,56 +39,56 @@
 
             <div class="info-group">
               <h3>Director</h3>
-              <p>{{ movie.Director }}</p>
+              <p>{{ movie()!.Director }}</p>
             </div>
 
             <div class="info-group">
               <h3>Main Actors</h3>
-              <p>{{ movie.Actors }}</p>
+              <p>{{ movie()!.Actors }}</p>
             </div>
 
             <div class="info-group">
               <h3>Plot</h3>
-              <p class="plot">{{ movie.Plot }}</p>
+              <p class="plot">{{ movie()!.Plot }}</p>
             </div>
 
             <div class="info-group">
               <h3>Ratings</h3>
               <div class="ratings-container">
-                @for (rating of movie.Ratings; track rating.Source) {
+                @for (rating of movie()!.Ratings; track rating.Source) {
                   <mat-card class="rating-card">
                     <strong>{{ rating.Source }}</strong>
                     <span class="rating-value">{{ rating.Value }}</span>
                   </mat-card>
                 }
-                @if (movie.imdbRating && movie.imdbRating !== 'N/A') {
+                @if (movie()!.imdbRating && movie()!.imdbRating !== 'N/A') {
                   <mat-card class="rating-card">
                     <strong>IMDb Rating</strong>
-                    <span class="rating-value">{{ movie.imdbRating }}/10</span>
+                    <span class="rating-value">{{ movie()!.imdbRating }}/10</span>
                   </mat-card>
                 }
               </div>
             </div>
 
-            @if (movie.Awards && movie.Awards !== 'N/A') {
+            @if (movie()!.Awards && movie()!.Awards !== 'N/A') {
               <div class="info-group">
                 <h3>Awards</h3>
-                <p>{{ movie.Awards }}</p>
+                <p>{{ movie()!.Awards }}</p>
               </div>
             }
 
             <div class="info-group additional-info">
-              @if (movie.Released && movie.Released !== 'N/A') {
-                <p><strong>Released:</strong> {{ movie.Released }}</p>
+              @if (movie()!.Released && movie()!.Released !== 'N/A') {
+                <p><strong>Released:</strong> {{ movie()!.Released }}</p>
               }
-              @if (movie.Rated && movie.Rated !== 'N/A') {
-                <p><strong>Rated:</strong> {{ movie.Rated }}</p>
+              @if (movie()!.Rated && movie()!.Rated !== 'N/A') {
+                <p><strong>Rated:</strong> {{ movie()!.Rated }}</p>
               }
-              @if (movie.Language && movie.Language !== 'N/A') {
-                <p><strong>Language:</strong> {{ movie.Language }}</p>
+              @if (movie()!.Language && movie()!.Language !== 'N/A') {
+                <p><strong>Language:</strong> {{ movie()!.Language }}</p>
               }
-              @if (movie.Country && movie.Country !== 'N/A') {
-                <p><strong>Country:</strong> {{ movie.Country }}</p>
+              @if (movie()!.Country && movie()!.Country !== 'N/A') {
+                <p><strong>Country:</strong> {{ movie()!.Country }}</p>
               }
             </div>
           </mat-card-content>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MoviesService } from '../services/movies.service';
 import { MovieDetail } from '../models/movie-detail';
@@ -21,8 +21,13 @@ import { MatIconModule } from '@angular/material/icon';
   styleUrl: './movie-detail.component.css',
 })
 export class MovieDetailComponent implements OnInit {
-  movie: MovieDetail | null = null;
-  loading = true;
+  movie = signal<MovieDetail | null>(null);
+  loading = signal(true);
+
+  genres = computed(() => {
+    const movieData = this.movie();
+    return movieData?.Genre.split(', ') || [];
+  });
 
   constructor(
     private route: ActivatedRoute,
@@ -34,20 +39,17 @@ export class MovieDetailComponent implements OnInit {
     const imdbID = this.route.snapshot.paramMap.get('id');
     if (imdbID) {
       try {
-        this.movie = await this.moviesService.getMovieDetails(imdbID);
+        const movieData = await this.moviesService.getMovieDetails(imdbID);
+        this.movie.set(movieData);
       } catch (error) {
         console.error('Error loading movie details:', error);
       } finally {
-        this.loading = false;
+        this.loading.set(false);
       }
     }
   }
 
   goBack() {
     this.router.navigate(['/search']);
-  }
-
-  getGenres(): string[] {
-    return this.movie?.Genre.split(', ') || [];
   }
 }

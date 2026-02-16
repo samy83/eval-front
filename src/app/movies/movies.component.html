@@ -26,21 +26,21 @@
     </button>
   </form>
 
-  @if (movies.length > 0) {
+  @if (movies().length > 0) {
     <div class="results-info">
-      <p>Found {{ totalResults }} results</p>
+      <p>Found {{ totalResults() }} results</p>
     </div>
   }
 
-  @for (movie of movies; track movie) {
+  @for (movie of movies(); track movie) {
     <movie-list-item [movie]="movie"></movie-list-item>
   }
 
-  @if (totalResults > pageSize) {
+  @if (totalResults() > pageSize) {
     <mat-paginator
-      [length]="totalResults"
+      [length]="totalResults()"
       [pageSize]="pageSize"
-      [pageIndex]="currentPage - 1"
+      [pageIndex]="currentPage() - 1"
       [hidePageSize]="true"
       (page)="onPageChange($event)"
       aria-label="Select page"
